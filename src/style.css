@@ -4,8 +4,132 @@
 
 :root {
 	color-scheme: light dark;
+
+	--color-lavender: #dacde0;
+	--color-lavender-dark: #4e3c62;
+
+	--color-rose: #f0d1b8;
+	--color-rose-dark: #5e3543;
+
+	--color-lemon: #f1ebb0;
+	--color-lemon-dark: #352b1c;
+
+	--color-ocean: #d4e2f3;
+	--color-ocean-dark: #0f1f35;
+
+	--color-sage: #c7cdb1;
+	--color-sage-dark: #2a3b3e;
+
+	--color-boheme: #efe9e0;
+	--color-boheme-dark: #373737;
 }
 
-body {
-	@apply antialiased;
+:root[data-theme="lavender"] {
+	--color-variant: var(--color-lavender);
+	--color-variant-dark: var(--color-lavender-dark);
+	--color-primary: var(--color-lavender);
+	--color-on-primary: var(--color-lavender-dark);
+}
+:root[data-theme="lavender"][data-variant="dark"] {
+	--color-primary: var(--color-lavender-dark);
+	--color-on-primary: var(--color-lavender);
+}
+@media (prefers-color-scheme: dark) {
+	:root[data-theme="lavender"][data-variant="system"] {
+		--color-primary: var(--color-lavender-dark);
+		--color-on-primary: var(--color-lavender);
+	}
+}
+
+:root[data-theme="rose"] {
+	--color-variant: var(--color-rose);
+	--color-variant-dark: var(--color-rose-dark);
+	--color-primary: var(--color-rose);
+	--color-on-primary: var(--color-rose-dark);
+}
+:root[data-theme="rose"][data-variant="dark"] {
+	--color-primary: var(--color-rose-dark);
+	--color-on-primary: var(--color-rose);
+}
+@media (prefers-color-scheme: dark) {
+	:root[data-theme="rose"][data-variant="system"] {
+		--color-primary: var(--color-rose-dark);
+		--color-on-primary: var(--color-rose);
+	}
+}
+
+:root[data-theme="lemon"] {
+	--color-variant: var(--color-lemon);
+	--color-variant-dark: var(--color-lemon-dark);
+	--color-primary: var(--color-lemon);
+	--color-on-primary: var(--color-lemon-dark);
+}
+:root[data-theme="lemon"][data-variant="dark"] {
+	--color-primary: var(--color-lemon-dark);
+	--color-on-primary: var(--color-lemon);
+}
+@media (prefers-color-scheme: dark) {
+	:root[data-theme="lemon"][data-variant="system"] {
+		--color-primary: var(--color-lemon-dark);
+		--color-on-primary: var(--color-lemon);
+	}
+}
+
+:root[data-theme="ocean"] {
+	--color-variant: var(--color-ocean);
+	--color-variant-dark: var(--color-ocean-dark);
+	--color-primary: var(--color-ocean);
+	--color-on-primary: var(--color-ocean-dark);
+}
+:root[data-theme="ocean"][data-variant="dark"] {
+	--color-primary: var(--color-ocean-dark);
+	--color-on-primary: var(--color-ocean);
+}
+@media (prefers-color-scheme: dark) {
+	:root[data-theme="ocean"][data-variant="system"] {
+		--color-primary: var(--color-ocean-dark);
+		--color-on-primary: var(--color-ocean);
+	}
+}
+
+:root[data-theme="sage"] {
+	--color-variant: var(--color-sage);
+	--color-variant-dark: var(--color-sage-dark);
+	--color-primary: var(--color-sage);
+	--color-on-primary: var(--color-sage-dark);
+}
+:root[data-theme="sage"][data-variant="dark"] {
+	--color-primary: var(--color-sage-dark);
+	--color-on-primary: var(--color-sage);
+}
+@media (prefers-color-scheme: dark) {
+	:root[data-theme="sage"][data-variant="system"] {
+		--color-primary: var(--color-sage-dark);
+		--color-on-primary: var(--color-sage);
+	}
+}
+
+:root[data-theme="boheme"] {
+	--color-variant: var(--color-boheme);
+	--color-variant-dark: var(--color-boheme-dark);
+	--color-primary: var(--color-boheme);
+	--color-on-primary: var(--color-boheme-dark);
+}
+:root[data-theme="boheme"][data-variant="dark"] {
+	--color-primary: var(--color-boheme-dark);
+	--color-on-primary: var(--color-boheme);
+}
+@media (prefers-color-scheme: dark) {
+	:root[data-theme="boheme"][data-variant="system"] {
+		--color-primary: var(--color-boheme-dark);
+		--color-on-primary: var(--color-boheme);
+	}
+}
+
+:root {
+	color: var(--color-on-primary);
+	background: var(--color-primary);
+
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
