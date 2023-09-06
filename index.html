@@ -1,10 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="lavender" data-variant="system">
 	<head>
 		<meta charset="utf-8" />
 		<title>Lavanda</title>
 		<meta name="description" content="Una nuova scheda piacevole e pastello." />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<script>
+			const theme = localStorage.getItem("theme") ?? "lavender";
+			const variant = localStorage.getItem("variant") ?? "system";
+
+			document.documentElement.setAttribute("data-theme", theme);
+			document.documentElement.setAttribute("data-variant", variant);
+		</script>
 	</head>
 	<body>
 		<div id="app"></div>
