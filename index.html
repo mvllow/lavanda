@@ -7,8 +7,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 		<script>
-			const theme = localStorage.getItem("theme") ?? "lavender";
-			const variant = localStorage.getItem("variant") ?? "system";
+			const theme = localStorage.getItem("options/ui/theme") ?? "lavender";
+			const variant = localStorage.getItem("options/ui/variant") ?? "system";
 
 			document.documentElement.setAttribute("data-theme", theme);
 			document.documentElement.setAttribute("data-variant", variant);
