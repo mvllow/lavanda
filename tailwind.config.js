@@ -4,11 +4,17 @@ export default {
 	theme: {
 		extend: {
 			colors: {
+				base: "var(--color-base)",
+				surface: "var(--color-surface)",
+				overlay: "var(--color-overlay)",
+				muted: "var(--color-muted)",
+				subtle: "var(--color-subtle)",
+				text: "var(--color-text)",
+				danger: "var(--color-danger)",
+				"on-danger": "var(--color-on-danger)",
+
 				primary: "var(--color-primary)",
 				"on-primary": "var(--color-on-primary)",
-
-				variant: "var(--color-variant)",
-				"variant-dark": "var(--color-variant-dark)",
 
 				lavender: "var(--color-lavender)",
 				"lavender-dark": "var(--color-lavender-dark)",
@@ -27,6 +33,9 @@ export default {
 
 				boheme: "var(--color-boheme)",
 				"boheme-dark": "var(--color-boheme-dark)",
+			},
+			borderColor: {
+				DEFAULT: "var(--color-overlay)",
 			},
 		},
 	},

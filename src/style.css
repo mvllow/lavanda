@@ -5,6 +5,24 @@
 :root {
 	color-scheme: light dark;
 
+	--color-base: theme("colors.stone.50");
+	--color-surface: theme("colors.stone.100");
+	--color-overlay: theme("colors.stone.200");
+	--color-muted: theme("colors.stone.500");
+	--color-subtle: theme("colors.stone.700");
+	--color-text: theme("colors.stone.900");
+	--color-danger: theme("colors.red.50");
+	--color-on-danger: theme("colors.red.700");
+
+	--color-base-dark: theme("colors.stone.950");
+	--color-surface-dark: theme("colors.stone.900");
+	--color-overlay-dark: theme("colors.stone.800");
+	--color-muted-dark: theme("colors.stone.500");
+	--color-subtle-dark: theme("colors.stone.300");
+	--color-text-dark: theme("colors.stone.50");
+	--color-danger-dark: theme("colors.red.950");
+	--color-on-danger-dark: theme("colors.red.200");
+
 	--color-lavender: #dacde0;
 	--color-lavender-dark: #4e3c62;
 
@@ -25,8 +43,6 @@
 }
 
 :root[data-theme="lavender"] {
-	--color-variant: var(--color-lavender);
-	--color-variant-dark: var(--color-lavender-dark);
 	--color-primary: var(--color-lavender);
 	--color-on-primary: var(--color-lavender-dark);
 }
@@ -42,8 +58,6 @@
 }
 
 :root[data-theme="rose"] {
-	--color-variant: var(--color-rose);
-	--color-variant-dark: var(--color-rose-dark);
 	--color-primary: var(--color-rose);
 	--color-on-primary: var(--color-rose-dark);
 }
@@ -59,8 +73,6 @@
 }
 
 :root[data-theme="lemon"] {
-	--color-variant: var(--color-lemon);
-	--color-variant-dark: var(--color-lemon-dark);
 	--color-primary: var(--color-lemon);
 	--color-on-primary: var(--color-lemon-dark);
 }
@@ -76,8 +88,6 @@
 }
 
 :root[data-theme="ocean"] {
-	--color-variant: var(--color-ocean);
-	--color-variant-dark: var(--color-ocean-dark);
 	--color-primary: var(--color-ocean);
 	--color-on-primary: var(--color-ocean-dark);
 }
@@ -93,8 +103,6 @@
 }
 
 :root[data-theme="sage"] {
-	--color-variant: var(--color-sage);
-	--color-variant-dark: var(--color-sage-dark);
 	--color-primary: var(--color-sage);
 	--color-on-primary: var(--color-sage-dark);
 }
@@ -110,8 +118,6 @@
 }
 
 :root[data-theme="boheme"] {
-	--color-variant: var(--color-boheme);
-	--color-variant-dark: var(--color-boheme-dark);
 	--color-primary: var(--color-boheme);
 	--color-on-primary: var(--color-boheme-dark);
 }
@@ -123,6 +129,30 @@
 	:root[data-theme="boheme"][data-variant="system"] {
 		--color-primary: var(--color-boheme-dark);
 		--color-on-primary: var(--color-boheme);
+	}
+}
+
+:root[data-variant="dark"] {
+	--color-base: var(--color-base-dark);
+	--color-surface: var(--color-surface-dark);
+	--color-overlay: var(--color-overlay-dark);
+	--color-muted: var(--color-muted-dark);
+	--color-subtle: var(--color-subtle-dark);
+	--color-text: var(--color-text-dark);
+	--color-danger: var(--color-danger-dark);
+	--color-on-danger: var(--color-on-danger-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root[data-variant="system"] {
+		--color-base: var(--color-base-dark);
+		--color-surface: var(--color-surface-dark);
+		--color-overlay: var(--color-overlay-dark);
+		--color-muted: var(--color-muted-dark);
+		--color-subtle: var(--color-subtle-dark);
+		--color-text: var(--color-text-dark);
+		--color-danger: var(--color-danger-dark);
+		--color-on-danger: var(--color-on-danger-dark);
 	}
 }
 

@@ -27,7 +27,7 @@ const id = props.label.toLowerCase().replace(" ", "-");
 				stroke-linecap="round"
 				stroke-linejoin="round"
 				stroke-width="1.5"
-				class="text-variant-dark"
+				class="text-on-primary"
 			>
 				<rect
 					height="14"
@@ -36,13 +36,13 @@ const id = props.label.toLowerCase().replace(" ", "-");
 					width="22"
 					x="1"
 					y="5"
-					:class="checked ? 'fill-variant' : 'fill-gray-200'"
+					:class="checked ? 'fill-primary' : 'fill-overlay'"
 				/>
 				<circle
 					:cx="checked ? 16 : 8"
 					cy="12"
 					r="5"
-					class="fill-gray-50 transition-[cx]"
+					class="fill-base transition-[cx]"
 				/>
 			</svg>
 		</button>

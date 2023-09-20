@@ -47,10 +47,10 @@ onClickOutside(target, () => (show.value = false));
 		<aside
 			v-if="show"
 			ref="target"
-			class="max-h-[600px] min-w-[320px] overflow-y-auto bg-gray-50 px-6 text-gray-900"
+			class="max-h-[600px] min-w-[320px] overflow-y-auto bg-base px-6 text-text"
 		>
 			<div
-				class="sticky top-0 z-10 h-6 w-full bg-gradient-to-b from-gray-50/80"
+				class="sticky top-0 z-10 h-6 w-full bg-gradient-to-b from-base"
 			></div>
 			<div class="space-y-10">
 				<section class="space-y-6">
@@ -63,7 +63,7 @@ onClickOutside(target, () => (show.value = false));
 								:aria-label="`Cambia variante in ${variant.label}`"
 								@click="() => store.setVariant(variant.name)"
 								:disabled="store.ui.variant === variant.name"
-								class="flex h-7 w-7 items-center justify-center rounded-full border border-transparent text-gray-500 hover:text-gray-900 focus:outline-none focus:ring disabled:border-gray-200 disabled:bg-gray-100 disabled:text-gray-900"
+								class="flex h-7 w-7 items-center justify-center rounded-full border border-transparent text-muted hover:text-text focus:outline-none focus:ring disabled:border-overlay disabled:bg-surface disabled:text-text"
 							>
 								<component :is="variant.icon" class="h-[18px] w-[18px]" />
 							</button>
@@ -132,7 +132,7 @@ onClickOutside(target, () => (show.value = false));
 							/>
 							<label
 								:for="`${layout}-layout`"
-								class="relative flex h-28 w-24 cursor-pointer select-none items-center justify-center rounded-2xl border-2 border-gray-200 bg-gray-100 text-gray-500 focus:outline-none focus:ring peer-checked:border-on-primary peer-checked:bg-primary peer-checked:text-on-primary peer-checked:[&>*]:border-on-primary"
+								class="relative flex h-28 w-24 cursor-pointer select-none items-center justify-center rounded-2xl border-2 bg-surface text-muted focus:outline-none focus:ring peer-checked:border-on-primary peer-checked:bg-primary peer-checked:text-on-primary peer-checked:[&>*]:border-on-primary"
 								:class="{ selected: store.time.layout === layout }"
 							>
 								<div v-if="layout === 'inline'">
@@ -141,7 +141,7 @@ onClickOutside(target, () => (show.value = false));
 										>{{ store.time.twentyfour ? "21:41" : "9:41" }}</span
 									>
 								</div>
-								<div v-else class="border-2 border-gray-200 p-2">
+								<div v-else class="border-2 p-2">
 									<span
 										class="font-serif text-xl font-semibold tabular-nums leading-tight tracking-wide"
 										>{{ store.time.twentyfour ? "21" : "09" }}<br />41</span
@@ -188,14 +188,14 @@ onClickOutside(target, () => (show.value = false));
 
 								<button
 									@click="refreshLocation"
-									class="group flex max-w-[240px] items-center justify-center gap-1.5 rounded-md bg-gray-100 px-1.5 py-1 text-sm font-medium hover:bg-gray-200"
+									class="group flex max-w-[240px] items-center justify-center gap-1.5 rounded-md bg-surface px-1.5 py-1 text-sm font-medium hover:bg-overlay"
 								>
 									<span class="truncate"
 										>{{ store.weather.data.city }},
 										{{ store.weather.data.country }}</span
 									>
 									<ArrowPathIcon
-										class="h-4 w-4 stroke-2 text-gray-500 group-hover:text-gray-700"
+										class="group-hover:text-subtle-700 h-4 w-4 stroke-2 text-muted"
 									/>
 								</button>
 							</div>
@@ -221,16 +221,18 @@ onClickOutside(target, () => (show.value = false));
 				</section>
 
 				<section class="space-y-6">
-					<button
-						@click="store.reset"
-						class="rounded-md bg-red-50 px-1.5 py-1 text-center text-sm font-medium text-red-700 hover:bg-red-100"
-					>
-						Cancella i dati
-					</button>
+					<div class="text-center">
+						<button
+							@click="store.reset"
+							class="rounded-md bg-danger px-1.5 py-1 text-center text-sm font-medium text-on-danger opacity-80 hover:opacity-100"
+						>
+							Cancella i dati
+						</button>
+					</div>
 				</section>
 			</div>
 			<div
-				class="sticky bottom-0 z-10 h-6 w-full bg-gradient-to-t from-gray-50/80"
+				class="sticky bottom-0 z-10 h-6 w-full bg-gradient-to-t from-base"
 			></div>
 		</aside>
 	</div>
@@ -243,7 +245,7 @@ onClickOutside(target, () => (show.value = false));
 	content: "";
 	width: var(--_size);
 	height: var(--_size);
-	background: var(--color-variant-dark);
+	background: var(--color-on-primary);
 	border-radius: 9999px;
 	display: block;
 	position: absolute;
