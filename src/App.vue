@@ -1,11 +1,17 @@
 <script setup lang="ts">
 import Time from "./components/time.vue";
+import Weather from "./components/weather.vue";
 import Options from "./components/options.vue";
 </script>
 
 <template>
-	<main class="relative flex min-h-screen items-center justify-center p-10">
-		<Time />
-		<Options />
+	<main class="relative grid min-h-screen grid-rows-[1fr,auto] p-10">
+		<div class="self-center">
+			<Time />
+		</div>
+
+		<Weather />
 	</main>
+
+	<Options />
 </template>

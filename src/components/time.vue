@@ -1,30 +1,28 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { useDateFormat, useNow } from "@vueuse/core";
-import { useOptions } from "../store";
+import { useStore } from "../store";
+import { formatNow } from "../utilities";
 
-const options = useOptions();
-
-function formatNow(format: string) {
-	return useDateFormat(useNow(), format);
-}
+const store = useStore();
 
 const hours = computed(() => {
-	const format = options.time.twentyfour ? "H" : "h";
-	return options.time.layout === "stacked"
+	const format = store.time.twentyfour ? "H" : "h";
+	return store.time.layout === "stacked"
 		? formatNow(`${format}${format}`)
 		: formatNow(format);
 });
 const minutes = computed(() => {
-	return options.time.twentyfour ? formatNow("mm") : formatNow("mm");
+	return store.time.twentyfour ? formatNow("mm") : formatNow("mm");
 });
 
 const readableDate = formatNow("dddd, MMMM D");
 </script>
 
 <template>
-	<article class="flex flex-col items-center justify-center space-y-10">
-		<div v-if="options.time.layout === 'inline'">
+	<article
+		class="flex flex-col items-center justify-center space-y-10 text-center"
+	>
+		<div v-if="store.time.layout === 'inline'">
 			<p class="font-serif text-7xl font-bold tracking-wide">
 				{{ hours.value }}:{{ minutes.value }}
 			</p>
@@ -39,8 +37,13 @@ const readableDate = formatNow("dddd, MMMM D");
 			</p>
 		</div>
 
-		<p class="px-1 font-serif text-lg font-medium italic">
-			{{ readableDate }}
-		</p>
+		<div>
+			<p class="px-1 font-serif text-lg font-medium italic opacity-70">
+				{{ store.timeIsDay ? "la mattina" : "in serata" }}
+			</p>
+			<p class="px-1 font-serif text-lg font-medium">
+				{{ readableDate }}
+			</p>
+		</div>
 	</article>
 </template>
