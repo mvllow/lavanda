@@ -31,12 +31,14 @@ async function refreshLocation() {
 
 const show = ref(false);
 const target = ref(null);
+const buttonRef = ref(null);
 
-onClickOutside(target, () => (show.value = false));
+onClickOutside(target, () => (show.value = false), { ignore: [buttonRef] });
 </script>
 
 <template>
 	<button
+		ref="buttonRef"
 		@click="() => (show = !show)"
 		class="fixed bottom-10 right-10 flex h-8 w-8 items-center justify-center rounded-full hover:bg-on-primary hover:text-primary"
 	>
