@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { onClickOutside, usePermission } from "@vueuse/core";
-import { Monitor, Moon, RefreshCw, Settings, Sun } from "lucide-vue-next";
+import { Monitor, Moon, RefreshCw, Settings, Sun } from "@lucide/vue";
 import Switch from "./switch.vue";
 import { useStore } from "../store";
 

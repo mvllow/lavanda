@@ -1,8 +1,12 @@
 import { defineStore } from "pinia";
-import { useLocalStorage as useStorage, useNow } from "@vueuse/core";
+import {
+	useIntervalFn,
+	useLocalStorage as useStorage,
+	useNow,
+} from "@vueuse/core";
 import { fetchLocationData, fetchWeatherForPosition } from "./utilities";
 
-const now = useNow({ interval: 60 * 1000 });
+const now = useNow({ scheduler: (fn) => useIntervalFn(fn, 60 * 1000) });
 
 function demoSunrise() {
 	const date = new Date();

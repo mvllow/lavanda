@@ -11,7 +11,7 @@ import {
 	CloudSun,
 	Moon,
 	Sun,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 import { useStore } from "../store";
 import { formatDate } from "../utilities";
 
