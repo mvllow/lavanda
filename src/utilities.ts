@@ -24,8 +24,12 @@ async function fetchWeatherData(
 	query: string,
 	appid = import.meta.env.VITE_OWM_KEY ?? "",
 ) {
+	if (!appid) return null;
+
 	const baseUrl = "https://api.openweathermap.org/data/2.5/weather";
 	const response = await fetch(`${baseUrl}?${query}&appid=${appid}`);
+	if (!response.ok) return null;
+
 	return response.json();
 }
 

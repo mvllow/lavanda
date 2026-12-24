@@ -45,6 +45,13 @@ const sunset = computed(() =>
 			>
 				l'alba è alle {{ sunrise.value }}, il tramonto è alle {{ sunset.value }}
 			</p>
+			<p
+				v-if="!store.weather.live"
+				title="Dati live non disponibili."
+				class="cursor-help px-1 text-[11px] font-medium text-muted underline decoration-dotted"
+			>
+				modalità demo
+			</p>
 		</div>
 	</article>
 </template>

@@ -39,6 +39,7 @@ export const useStore = defineStore("options", {
 			updated: useStorage("options/weather/updated", 0),
 			celsius: useStorage("options/weather/celsius", true),
 			conditions: useStorage("options/weather/conditions", true),
+			live: false,
 		},
 	}),
 	getters: {
@@ -108,7 +109,7 @@ export const useStore = defineStore("options", {
 						this.location.data.latitude,
 						this.location.data.longitude,
 				  );
-			if (data) {
+			if (data?.name && data?.sys?.country && data?.main?.temp && data?.weather?.[0]) {
 				console.log(
 					`[lavanda] Fetched weather for ${data.name}, ${data.sys.country}.`,
 				);
@@ -120,6 +121,10 @@ export const useStore = defineStore("options", {
 				this.weather.data.sunrise = data.sys.sunrise * 1000;
 				this.weather.data.sunset = data.sys.sunset * 1000;
 				this.weather.updated = Date.now();
+				this.weather.live = true;
+			} else {
+				this.weather.live = false;
+				console.log("[lavanda] Using demo weather data.");
 			}
 		},
 	},
