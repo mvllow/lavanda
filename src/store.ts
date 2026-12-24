@@ -1,10 +1,28 @@
 import { defineStore } from "pinia";
-import { useLocalStorage as useStorage, formatTimeAgo } from "@vueuse/core";
-import {
-	fetchLocationData,
-	fetchWeatherForPosition,
-	fetchWeatherForPostalCode,
-} from "./utilities";
+import { useLocalStorage as useStorage, useNow } from "@vueuse/core";
+import { fetchLocationData, fetchWeatherForPosition } from "./utilities";
+
+const now = useNow({ interval: 60 * 1000 });
+
+function demoSunrise() {
+	const date = new Date();
+	date.setHours(6, 0, 0, 0);
+	return date.getTime();
+}
+
+function demoSunset() {
+	const date = new Date();
+	date.setHours(20, 0, 0, 0);
+	return date.getTime();
+}
+
+function resolveWeatherCode(code: number, snowfall: number, rain: number) {
+	const isSnowCode = (code >= 71 && code <= 77) || (code >= 85 && code <= 86);
+	const isRainCode = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
+	if (!isSnowCode && snowfall > 0) return 71;
+	if (!isSnowCode && !isRainCode && rain > 0) return 61;
+	return code;
+}
 
 export const useStore = defineStore("options", {
 	state: () => ({
@@ -25,41 +43,30 @@ export const useStore = defineStore("options", {
 		},
 		weather: {
 			data: {
-				city: useStorage("options/weather/data/city", "Cupertino"),
-				country: useStorage("options/weather/data/country", "US"),
-				description: useStorage(
-					"options/weather/data/description",
-					"moderate rain",
-				),
-				temperature: useStorage("options/weather/data/temperature", 291),
-				sunrise: useStorage("options/weather/data/sunrise", 1682860463 * 1000),
-				sunset: useStorage("options/weather/data/sunset", 1682909766 * 1000),
+				temperature: useStorage("options/weather/v2/data/temperature", 18),
+				code: useStorage("options/weather/v2/data/code", 63),
+				sunrise: useStorage("options/weather/v2/data/sunrise", demoSunrise()),
+				sunset: useStorage("options/weather/v2/data/sunset", demoSunset()),
 			},
 			updated: useStorage("options/weather/updated", 0),
 			celsius: useStorage("options/weather/celsius", true),
-			conditions: useStorage("options/weather/conditions", true),
-			live: false,
+			sunriseSunset: useStorage("options/weather/sunriseSunset", true),
+			live: useStorage("options/weather/live", false),
 		},
 	}),
 	getters: {
 		timeIsDay(state) {
-			if (state.weather.data) {
-				const now = Date.now();
-				return (
-					now > state.weather.data.sunrise && now < state.weather.data.sunset
-				);
-			}
-			return true;
-		},
-		timeUntilNextRefresh(state) {
-			const minimumTimeBetweenRefresh = 5 * 1000; // 5 seconds
-			return state.weather.updated + minimumTimeBetweenRefresh;
-		},
-		weatherIsRefreshable(): boolean {
-			return Date.now() > this.timeUntilNextRefresh;
+			const time = now.value.getTime();
+			return (
+				time > state.weather.data.sunrise && time < state.weather.data.sunset
+			);
 		},
 	},
 	actions: {
+		async init() {
+			if (!this.location.updated) await this.fetchLocation();
+			await this.fetchWeather();
+		},
 		reset() {
 			localStorage.clear();
 			location.reload();
@@ -87,37 +94,35 @@ export const useStore = defineStore("options", {
 				this.location.updated = data.timestamp;
 			}
 		},
-		async fetchWeather(postalCode?: string) {
-			if (!this.weatherIsRefreshable) {
-				console.log(
-					`[lavanda] Weather was recently updated. Please try again ${formatTimeAgo(
-						new Date(this.timeUntilNextRefresh),
-						{ showSecond: true },
-					)}.`,
-				);
-
-				return;
-			}
-
+		async fetchWeather() {
 			console.log("[lavanda] Fetching weather...");
 
-			const data = postalCode
-				? await fetchWeatherForPostalCode(postalCode)
-				: await fetchWeatherForPosition(
-						this.location.data.latitude,
-						this.location.data.longitude,
-				  );
-			if (data?.name && data?.sys?.country && data?.main?.temp && data?.weather?.[0]) {
-				console.log(
-					`[lavanda] Fetched weather for ${data.name}, ${data.sys.country}.`,
-				);
+			const data = await fetchWeatherForPosition(
+				this.location.data.latitude,
+				this.location.data.longitude,
+			).catch((error) => {
+				console.warn(error);
+				return null;
+			});
 
-				this.weather.data.city = data.name;
-				this.weather.data.country = data.sys.country;
-				this.weather.data.description = data.weather[0].description;
-				this.weather.data.temperature = data.main.temp;
-				this.weather.data.sunrise = data.sys.sunrise * 1000;
-				this.weather.data.sunset = data.sys.sunset * 1000;
+			if (
+				typeof data?.current?.temperature_2m === "number" &&
+				typeof data.current.weather_code === "number" &&
+				typeof data.current.snowfall === "number" &&
+				typeof data.current.rain === "number" &&
+				typeof data.daily?.sunrise?.[0] === "number" &&
+				typeof data.daily?.sunset?.[0] === "number"
+			) {
+				console.log("[lavanda] Fetched weather.");
+
+				this.weather.data.temperature = data.current.temperature_2m;
+				this.weather.data.code = resolveWeatherCode(
+					data.current.weather_code,
+					data.current.snowfall,
+					data.current.rain,
+				);
+				this.weather.data.sunrise = data.daily.sunrise[0] * 1000;
+				this.weather.data.sunset = data.daily.sunset[0] * 1000;
 				this.weather.updated = Date.now();
 				this.weather.live = true;
 			} else {

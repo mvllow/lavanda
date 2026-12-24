@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { useNow } from "@vueuse/core";
 import { useStore } from "../store";
-import { formatNow } from "../utilities";
+import { formatDate } from "../utilities";
 
 const store = useStore();
+const now = useNow();
 
 const hours = computed(() => {
 	const format = store.time.twentyfour ? "H" : "h";
-	return store.time.layout === "stacked"
-		? formatNow(`${format}${format}`)
-		: formatNow(format);
+	return formatDate(
+		now.value,
+		store.time.layout === "stacked" ? `${format}${format}` : format,
+	);
 });
-const minutes = computed(() => {
-	return store.time.twentyfour ? formatNow("mm") : formatNow("mm");
-});
-
-const readableDate = formatNow("dddd, MMMM D");
+const minutes = computed(() => formatDate(now.value, "mm"));
+const readableDate = computed(() => formatDate(now.value, "dddd, MMMM D"));
 </script>
 
 <template>
@@ -24,16 +24,16 @@ const readableDate = formatNow("dddd, MMMM D");
 	>
 		<div v-if="store.time.layout === 'inline'">
 			<p class="font-serif text-7xl font-bold tracking-wide">
-				{{ hours.value }}:{{ minutes.value }}
+				{{ hours }}:{{ minutes }}
 			</p>
 		</div>
 		<div v-else class="border-4 border-on-primary p-4">
 			<p
 				class="font-serif text-7xl font-bold tabular-nums leading-tight tracking-wide"
 			>
-				{{ hours.value }}
+				{{ hours }}
 				<br />
-				{{ minutes.value }}
+				{{ minutes }}
 			</p>
 		</div>
 

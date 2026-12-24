@@ -2,6 +2,10 @@
 import Time from "./components/time.vue";
 import Weather from "./components/weather.vue";
 import Options from "./components/options.vue";
+import { useStore } from "./store";
+
+const store = useStore();
+store.init();
 </script>
 
 <template>

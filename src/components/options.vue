@@ -1,13 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { onClickOutside } from "@vueuse/core";
-import {
-	ArrowPathIcon,
-	Cog6ToothIcon,
-	ComputerDesktopIcon,
-	MoonIcon,
-	SunIcon,
-} from "@heroicons/vue/24/outline";
+import { onClickOutside, usePermission } from "@vueuse/core";
+import { Monitor, Moon, RefreshCw, Settings, Sun } from "lucide-vue-next";
 import Switch from "./switch.vue";
 import { useStore } from "../store";
 
@@ -15,18 +9,26 @@ const store = useStore();
 
 const themes = ["lavender", "rose", "lemon", "ocean", "sage", "boheme"];
 const variants = [
-	{ name: "light", label: "chiaro", icon: SunIcon },
-	{ name: "dark", label: "scuro", icon: MoonIcon },
-	{ name: "system", label: "sistema", icon: ComputerDesktopIcon },
+	{ name: "light", label: "chiaro", icon: Sun },
+	{ name: "dark", label: "scuro", icon: Moon },
+	{ name: "system", label: "sistema", icon: Monitor },
 ];
 
 function previewTheme(name: string) {
 	document.documentElement.setAttribute("data-theme", name);
 }
 
+const locationPermission = usePermission("geolocation");
+const refreshing = ref(false);
+
 async function refreshLocation() {
-	await store.fetchLocation();
-	await store.fetchWeather();
+	refreshing.value = true;
+	try {
+		await store.fetchLocation();
+		await store.fetchWeather();
+	} finally {
+		refreshing.value = false;
+	}
 }
 
 const show = ref(false);
@@ -42,7 +44,7 @@ onClickOutside(target, () => (show.value = false), { ignore: [buttonRef] });
 		@click="() => (show = !show)"
 		class="fixed bottom-10 right-10 flex h-8 w-8 items-center justify-center rounded-full hover:bg-on-primary hover:text-primary"
 	>
-		<Cog6ToothIcon class="h-6 w-6" />
+		<Settings class="h-6 w-6" />
 	</button>
 
 	<div class="fixed bottom-20 right-10 overflow-hidden rounded-3xl">
@@ -190,14 +192,21 @@ onClickOutside(target, () => (show.value = false), { ignore: [buttonRef] });
 
 								<button
 									@click="refreshLocation"
-									class="group flex max-w-[240px] items-center justify-center gap-1.5 rounded-md bg-surface px-1.5 py-1 text-sm font-medium hover:bg-overlay"
+									:disabled="locationPermission === 'denied' || refreshing"
+									:title="
+										locationPermission === 'denied'
+											? 'Posizione non autorizzata.'
+											: 'Aggiorna la posizione'
+									"
+									aria-label="Aggiorna la posizione"
+									class="group flex max-w-[240px] items-center justify-center gap-1.5 rounded-md bg-surface px-1.5 py-1 text-sm font-medium hover:bg-overlay disabled:cursor-not-allowed disabled:opacity-50"
 								>
-									<span class="truncate"
-										>{{ store.weather.data.city }},
-										{{ store.weather.data.country }}</span
-									>
-									<ArrowPathIcon
-										class="h-4 w-4 stroke-2 text-muted group-hover:text-subtle"
+									<span>Aggiorna</span>
+									<RefreshCw
+										:class="[
+											'h-4 w-4 stroke-2 text-muted group-hover:text-subtle',
+											{ 'animate-spin': refreshing },
+										]"
 									/>
 								</button>
 							</div>
@@ -212,11 +221,12 @@ onClickOutside(target, () => (show.value = false), { ignore: [buttonRef] });
 
 						<li>
 							<Switch
-								label="Mostra le condizioni"
+								label="Alba e tramonto"
 								:action="
-									() => (store.weather.conditions = !store.weather.conditions)
+									() =>
+										(store.weather.sunriseSunset = !store.weather.sunriseSunset)
 								"
-								:checked="store.weather.conditions"
+								:checked="store.weather.sunriseSunset"
 							></Switch>
 						</li>
 					</ul>

@@ -1,61 +1,60 @@
-import { useDateFormat, useNow } from "@vueuse/core";
+import { useDateFormat } from "@vueuse/core";
+
+interface OpenMeteoWeather {
+	current: {
+		temperature_2m: number;
+		weather_code: number;
+		snowfall: number;
+		rain: number;
+	};
+	daily: {
+		sunrise: number[];
+		sunset: number[];
+	};
+}
 
 async function fetchLocationData() {
+	if (navigator.permissions) {
+		const result = await navigator.permissions
+			.query({ name: "geolocation" })
+			.catch(() => null);
+		if (result?.state === "denied")
+			throw new Error("Unable to request geolocation");
+	}
+
 	return new Promise<{
 		latitude: number;
 		longitude: number;
 		timestamp: number;
 	}>((resolve, reject) => {
-		navigator.permissions.query({ name: "geolocation" }).then((result) => {
-			if (result.state !== "granted" && result.state !== "prompt") {
-				reject("Unable to request geolocation");
-			}
-
-			navigator.geolocation.getCurrentPosition(
-				({ coords: { latitude, longitude }, timestamp }) =>
-					resolve({ latitude, longitude, timestamp }),
-				(error) => reject(error.message),
-			);
-		});
+		navigator.geolocation.getCurrentPosition(
+			({ coords: { latitude, longitude }, timestamp }) =>
+				resolve({ latitude, longitude, timestamp }),
+			(error) => reject(error.message),
+		);
 	});
 }
 
-async function fetchWeatherData(
-	query: string,
-	appid = import.meta.env.VITE_OWM_KEY ?? "",
-) {
-	if (!appid) return null;
+async function fetchWeatherForPosition(latitude: number, longitude: number) {
+	const baseUrl = "https://api.open-meteo.com/v1/forecast";
+	const query = [
+		`latitude=${latitude}`,
+		`longitude=${longitude}`,
+		"current=temperature_2m,weather_code,snowfall,rain",
+		"daily=sunrise,sunset",
+		"timezone=auto",
+		"forecast_days=1",
+		"timeformat=unixtime",
+	].join("&");
 
-	const baseUrl = "https://api.openweathermap.org/data/2.5/weather";
-	const response = await fetch(`${baseUrl}?${query}&appid=${appid}`);
+	const response = await fetch(`${baseUrl}?${query}`);
 	if (!response.ok) return null;
 
-	return response.json();
-}
-
-async function fetchWeatherForPosition(
-	latitude = 37.33182,
-	longitude = -122.03118,
-) {
-	return await fetchWeatherData(`lat=${latitude}&lon=${longitude}`);
-}
-
-async function fetchWeatherForPostalCode(postalCode: string) {
-	return await fetchWeatherData(`zip=${postalCode}`);
+	return (await response.json()) as OpenMeteoWeather;
 }
 
 function formatDate(date: number | string | Date, format: string) {
-	return useDateFormat(date, format);
+	return useDateFormat(date, format).value;
 }
 
-function formatNow(format: string) {
-	return useDateFormat(useNow(), format);
-}
-
-export {
-	fetchLocationData,
-	fetchWeatherForPosition,
-	fetchWeatherForPostalCode,
-	formatDate,
-	formatNow,
-};
+export { fetchLocationData, fetchWeatherForPosition, formatDate };
