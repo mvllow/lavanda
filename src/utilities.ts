@@ -44,11 +44,6 @@ async function fetchWeatherForPostalCode(postalCode: string) {
 	return await fetchWeatherData(`zip=${postalCode}`);
 }
 
-function timeFromNow(time: number) {
-	const now = Date.now();
-	return now - (now - time);
-}
-
 function formatDate(date: number | string | Date, format: string) {
 	return useDateFormat(date, format);
 }
@@ -61,7 +56,6 @@ export {
 	fetchLocationData,
 	fetchWeatherForPosition,
 	fetchWeatherForPostalCode,
-	timeFromNow,
 	formatDate,
 	formatNow,
 };

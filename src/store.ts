@@ -4,7 +4,6 @@ import {
 	fetchLocationData,
 	fetchWeatherForPosition,
 	fetchWeatherForPostalCode,
-	timeFromNow,
 } from "./utilities";
 
 export const useStore = defineStore("options", {
@@ -54,8 +53,7 @@ export const useStore = defineStore("options", {
 		},
 		timeUntilNextRefresh(state) {
 			const minimumTimeBetweenRefresh = 5 * 1000; // 5 seconds
-			const timeSinceLastRefresh = timeFromNow(state.weather.updated);
-			return timeSinceLastRefresh + minimumTimeBetweenRefresh;
+			return state.weather.updated + minimumTimeBetweenRefresh;
 		},
 		weatherIsRefreshable(): boolean {
 			return Date.now() > this.timeUntilNextRefresh;
@@ -93,7 +91,7 @@ export const useStore = defineStore("options", {
 			if (!this.weatherIsRefreshable) {
 				console.log(
 					`[lavanda] Weather was recently updated. Please try again ${formatTimeAgo(
-						new Date(timeFromNow(this.timeUntilNextRefresh)),
+						new Date(this.timeUntilNextRefresh),
 						{ showSecond: true },
 					)}.`,
 				);
