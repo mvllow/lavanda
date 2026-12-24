@@ -197,7 +197,7 @@ onClickOutside(target, () => (show.value = false), { ignore: [buttonRef] });
 										{{ store.weather.data.country }}</span
 									>
 									<ArrowPathIcon
-										class="group-hover:text-subtle-700 h-4 w-4 stroke-2 text-muted"
+										class="h-4 w-4 stroke-2 text-muted group-hover:text-subtle"
 									/>
 								</button>
 							</div>
